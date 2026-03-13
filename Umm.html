@@ -1,0 +1,74 @@
+-- [[ XZONA PRESTIGE - THE OMEGA KEY SYSTEM ]]
+-- [[ KEY: KEY_MM2_H972KRHPQ91355 ]]
+
+local CorrectKey = "KEY_MM2_H972KRHPQ91355"
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+
+-- [ UI MINTA KEY - MODERN ICE STYLE ]
+if game.CoreGui:FindFirstChild("XzonaGate") then game.CoreGui.XzonaGate:Destroy() end
+local SG = Instance.new("ScreenGui", game.CoreGui); SG.Name = "XzonaGate"
+
+local F = Instance.new("Frame", SG)
+F.Size = UDim2.new(0, 320, 0, 180); F.Position = UDim2.new(0.5, -160, 0.5, -90)
+F.BackgroundColor3 = Color3.fromRGB(5, 10, 20); F.Active = true; F.Draggable = true
+Instance.new("UICorner", F).CornerRadius = UDim.new(0, 15)
+local S = Instance.new("UIStroke", F); S.Color = Color3.fromRGB(0, 200, 255); S.Thickness = 2
+
+-- Header
+local T = Instance.new("TextLabel", F)
+T.Text = "XZONA PRESTIGE ACCESS"; T.Size = UDim2.new(1, 0, 0, 50)
+T.TextColor3 = Color3.new(1,1,1); T.Font = Enum.Font.FredokaOne; T.TextSize = 18; T.BackgroundTransparency = 1
+
+-- Input Box
+local Box = Instance.new("TextBox", F)
+Box.PlaceholderText = "Paste Your Key Here..."; Box.Size = UDim2.new(0.85, 0, 0, 40)
+Box.Position = UDim2.new(0.075, 0, 0.35, 0); Box.BackgroundColor3 = Color3.fromRGB(20, 25, 35)
+Box.TextColor3 = Color3.new(1,1,1); Box.Font = Enum.Font.FredokaOne; Box.TextSize = 12; Instance.new("UICorner", Box)
+
+-- Verify Button
+local V = Instance.new("TextButton", F)
+V.Text = "LOGIN"; V.Size = UDim2.new(0.4, 0, 0, 35); V.Position = UDim2.new(0.075, 0, 0.7, 0)
+V.BackgroundColor3 = Color3.fromRGB(0, 140, 255); V.TextColor3 = Color3.new(1,1,1); V.Font = Enum.Font.FredokaOne
+Instance.new("UICorner", V)
+
+-- Get Key Button
+local G = Instance.new("TextButton", F)
+G.Text = "GET KEY LINK"; G.Size = UDim2.new(0.4, 0, 0, 35); G.Position = UDim2.new(0.525, 0, 0.7, 0)
+G.BackgroundColor3 = Color3.fromRGB(30, 35, 45); G.TextColor3 = Color3.new(0.8, 0.8, 0.8); G.Font = Enum.Font.FredokaOne
+Instance.new("UICorner", G)
+
+-- [ FUNGSI PEMANGGILAN SCRIPT ASLI ]
+local function LoadMainScript()
+    -- MASUKKAN LOGIKA OMEGA OVERLORD DI SINI
+    -- (Gue singkat biar nggak kepanjangan di chat, tapi logikanya sama kayak sebelumnya)
+    print("Access Granted! Loading Xzona Prestige...")
+    
+    -- Salju & Menu Utama Dimunculkan
+    -- (Copas script OMEGA OVERLORD lo ke sini)
+    
+    -- Notifikasi Sukses
+    local n = Instance.new("TextLabel", SG)
+    n.Size = UDim2.new(0, 200, 0, 50); n.Position = UDim2.new(0.5, -100, 0, 50)
+    n.Text = "WELCOME, OVERLORD"; n.BackgroundColor3 = Color3.fromRGB(0, 200, 255)
+    n.TextColor3 = Color3.new(1,1,1); Instance.new("UICorner", n)
+    task.wait(2); n:Destroy()
+end
+
+-- [ BUTTON LOGIC ]
+V.MouseButton1Click:Connect(function()
+    if Box.Text == CorrectKey then
+        F:Destroy()
+        -- Eksekusi Script Utama
+        -- [ MASUKKAN SEMUA KODE SCRIPT OMEGA OVERLORD YANG GUE KASIH TADI DISINI ]
+        print("Xzona Activated!")
+    else
+        Box.Text = ""; Box.PlaceholderText = "WRONG KEY! TRY AGAIN"
+        task.wait(1); Box.PlaceholderText = "Paste Your Key Here..."
+    end
+end)
+
+G.MouseButton1Click:Connect(function()
+    setclipboard("https://xzona-key-site.com") -- Ganti pake link website lo
+    G.Text = "LINK COPIED!"; task.wait(2); G.Text = "GET KEY LINK"
+end)
